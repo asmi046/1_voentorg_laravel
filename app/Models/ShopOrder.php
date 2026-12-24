@@ -32,6 +32,7 @@ class ShopOrder extends Model
         'session_id',
         'user_id',
         'agree_personal_data',
+        'agree_policy',
         'agree_mailing',
     ];
 
@@ -40,6 +41,7 @@ class ShopOrder extends Model
         'discount_summ' => 'decimal:2',
         'total_summ' => 'decimal:2',
         'agree_personal_data' => 'boolean',
+        'agree_policy' => 'boolean',
         'agree_mailing' => 'boolean',
     ];
 

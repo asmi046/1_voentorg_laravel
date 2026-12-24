@@ -105,6 +105,24 @@
             <div class="policy_agree">
                 <label class="policy_agree_item">
                     <input
+                        v-model="agreePolicy"
+                        type="checkbox"
+                        name="agree_policy"
+                    />
+                    <span>
+                        Я согласен(на) с
+                        <a
+                            v-if="policyPage"
+                            :href="policyPage.url"
+                            target="_blank"
+                            >политикой конфиденциальности</a
+                        >
+                        <template v-else>политикой конфиденциальности</template>
+                        <b>*</b>
+                    </span>
+                </label>
+                <label class="policy_agree_item">
+                    <input
                         v-model="agreePersonal"
                         type="checkbox"
                         name="agree_personal_data"
@@ -192,6 +210,11 @@ const assetUrl = window.Laravel?.assetUrl || "/";
 const storageUrl = window.Laravel?.storageUrl || "/storage/";
 
 const policyPages = window.policyPages || [];
+const policyPage =
+    policyPages.find((p) => (p.slug || p.url || "").includes("politika")) ||
+    policyPages.find((p) =>
+        (p.anchor + " " + p.title).toLowerCase().includes("политик"),
+    );
 const personalDataPage =
     policyPages.find((p) =>
         (p.slug || p.url || "").includes("obrabotku-personalnyh"),
@@ -207,11 +230,13 @@ const mailingPage =
         (p.anchor + " " + p.title).toLowerCase().includes("реклам"),
     );
 
+const agreePolicy = ref(false);
 const agreePersonal = ref(false);
 const agreeMailing = ref(false);
 
 const submitOrder = () => {
     emit("submit-order", {
+        agree_policy: agreePolicy.value,
         agree_personal_data: agreePersonal.value,
         agree_mailing: agreeMailing.value,
     });
@@ -236,8 +261,10 @@ const emit = defineEmits([
 }
 
 .policy_agree_item {
-    display: flex;
+    display: flex !important;
+    width: 100% !important;
     align-items: flex-start;
+    justify-content: flex-start;
     gap: 10px;
     margin-bottom: 10px;
     font-size: 14px;
@@ -246,7 +273,13 @@ const emit = defineEmits([
 }
 
 .policy_agree_item input {
-    margin-top: 3px;
+    width: auto !important;
+    margin: 2px 0 0 0 !important;
+    flex-shrink: 0;
+}
+
+.policy_agree_item span {
+    display: inline;
 }
 
 .policy_agree_item a {

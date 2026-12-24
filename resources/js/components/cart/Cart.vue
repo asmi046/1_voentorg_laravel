@@ -306,6 +306,11 @@ const sendBascet = async (agreement = {}) => {
             "Необходимо согласие на обработку персональных данных",
         );
 
+    if (!agreement.agree_policy)
+        errorList.value.push(
+            "Необходимо согласие с политикой конфиденциальности",
+        );
+
     if (errorList.value.length != 0) return;
 
     loadet.value = true;
@@ -321,6 +326,7 @@ const sendBascet = async (agreement = {}) => {
             phone: bascetInfo.phone,
             comment: bascetInfo.comment,
             agree_personal_data: agreement.agree_personal_data ? 1 : 0,
+            agree_policy: agreement.agree_policy ? 1 : 0,
             agree_mailing: agreement.agree_mailing ? 1 : 0,
             promo_code: appliedPromoCode.value || undefined,
             discount: promoApplied.value

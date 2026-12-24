@@ -161,6 +161,7 @@ class ShopCartService
                 'session_id' => $data->session_id,
                 'user_id' => $data->user_id,
                 'agree_personal_data' => $data->agree_personal_data,
+                'agree_policy' => $data->agree_policy,
                 'agree_mailing' => $data->agree_mailing,
             ]);
 

@@ -21,6 +21,7 @@ final readonly class CheckoutData
         public string $session_id,
         public ?int $user_id,
         public bool $agree_personal_data,
+        public bool $agree_policy,
         public bool $agree_mailing,
     ) {}
 
@@ -45,6 +46,7 @@ final readonly class CheckoutData
             session_id: $request->session()->getId(),
             user_id: $request->user()?->id,
             agree_personal_data: (bool) ($validated['agree_personal_data'] ?? false),
+            agree_policy: (bool) ($validated['agree_policy'] ?? false),
             agree_mailing: (bool) ($validated['agree_mailing'] ?? false),
         );
     }

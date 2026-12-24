@@ -47,6 +47,7 @@ class CheckoutRequest extends FormRequest
 
             // Согласия
             'agree_personal_data' => ['required', 'accepted'],
+            'agree_policy' => ['required', 'accepted'],
             'agree_mailing' => ['nullable', 'boolean'],
         ];
     }
@@ -67,6 +68,8 @@ class CheckoutRequest extends FormRequest
             'items.*.quantity.min' => 'Минимальное количество товара — 1.',
             'agree_personal_data.required' => 'Необходимо согласие на обработку персональных данных.',
             'agree_personal_data.accepted' => 'Необходимо согласие на обработку персональных данных.',
+            'agree_policy.required' => 'Необходимо согласие с политикой конфиденциальности.',
+            'agree_policy.accepted' => 'Необходимо согласие с политикой конфиденциальности.',
         ];
     }
 }
