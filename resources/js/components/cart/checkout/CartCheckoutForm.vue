@@ -69,7 +69,8 @@
                     После оформления вы автоматически перейдете на страницу
                     оплаты сервиса ЮKassa, где сможете выбрать удобный способ
                     оплаты.
-                </p>                <div class="pay_icons">
+                </p>
+                <div class="pay_icons">
                     <img
                         :src="`${assetUrl}images/icons/pay_system/ykassa.svg`"
                         alt="pay icons"
@@ -91,11 +92,7 @@
             <ul v-show="errorList.length != 0" class="errors_list">
                 <li v-for="item in errorList" :key="item">{{ item }}</li>
             </ul>
-            <button
-                @click.prevent="submitOrder"
-                class="button"
-                type="submit"
-            >
+            <button @click.prevent="submitOrder" class="button" type="submit">
                 Оформить заказ
             </button>
             <span
@@ -135,7 +132,9 @@
                             target="_blank"
                             >обработку персональных данных</a
                         >
-                        <template v-else>обработку персональных данных</template>
+                        <template v-else
+                            >обработку персональных данных</template
+                        >
                         <b>*</b>
                     </span>
                 </label>
@@ -223,9 +222,7 @@ const personalDataPage =
         (p.anchor + " " + p.title).toLowerCase().includes("персональных"),
     );
 const mailingPage =
-    policyPages.find((p) =>
-        (p.slug || p.url || "").includes("reklamnye"),
-    ) ||
+    policyPages.find((p) => (p.slug || p.url || "").includes("reklamnye")) ||
     policyPages.find((p) =>
         (p.anchor + " " + p.title).toLowerCase().includes("реклам"),
     );
@@ -276,6 +273,7 @@ const emit = defineEmits([
     width: auto !important;
     margin: 2px 0 0 0 !important;
     flex-shrink: 0;
+    height: unset;
 }
 
 .policy_agree_item span {
