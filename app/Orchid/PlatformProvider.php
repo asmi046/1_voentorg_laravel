@@ -61,6 +61,10 @@ class PlatformProvider extends OrchidServiceProvider
                 ->icon('rocket')
                 ->route('platform.news'),
 
+            Menu::make('Документы сайта')
+                ->icon('file-text')
+                ->route('platform.site_pages'),
+
             Menu::make('Заказы')
                 ->icon('basket')
                 ->route('platform.orders'),

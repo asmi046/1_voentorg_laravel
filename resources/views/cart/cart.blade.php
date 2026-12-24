@@ -3,7 +3,22 @@
 @php
     $title = 'Корзина';
     $description = 'Выбранные Вами товары';
+    $policy_pages_json = ($policy_pages ?? collect())
+        ->map(fn ($p) => [
+            'title' => $p->title,
+            'anchor' => $p->anchor ?: $p->title,
+            'slug' => $p->slug,
+            'url' => route('site_page', $p->slug),
+        ])
+        ->values()
+        ->toJson();
 @endphp
+
+@push('scripts')
+    <script>
+        window.policyPages = {!! $policy_pages_json !!};
+    </script>
+@endpush
 
 @section('title', $title)
 @section('description', $description)

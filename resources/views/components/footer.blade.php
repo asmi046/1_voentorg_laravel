@@ -48,6 +48,22 @@
             </ul>
         </div>
 
+        @if (!empty($policy_pages) && $policy_pages->count())
+            <div class="footer-block">
+                <div class="footer-title">
+                    <h2>Документы</h2>
+                </div>
+                <ul>
+                    @foreach ($policy_pages as $policy_page)
+                        <li>
+                            <a href="{{ route('site_page', $policy_page->slug) }}"
+                               target="_blank">{{ $policy_page->anchor ?: $policy_page->title }}</a>
+                        </li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
+
         <div class="footer-block">
             <div class="footer-title">
                 <h2>Мы в соцсетях</h2>

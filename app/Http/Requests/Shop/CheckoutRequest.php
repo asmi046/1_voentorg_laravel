@@ -44,6 +44,10 @@ class CheckoutRequest extends FormRequest
             'items' => ['required', 'array', 'min:1'],
             'items.*.product_sku' => ['required', 'string', 'max:150'],
             'items.*.quantity' => ['required', 'integer', 'min:1'],
+
+            // Согласия
+            'agree_personal_data' => ['required', 'accepted'],
+            'agree_mailing' => ['nullable', 'boolean'],
         ];
     }
 
@@ -61,6 +65,8 @@ class CheckoutRequest extends FormRequest
             'items.*.product_sku.required' => 'Артикул товара обязателен.',
             'items.*.quantity.required' => 'Количество товара обязательно.',
             'items.*.quantity.min' => 'Минимальное количество товара — 1.',
+            'agree_personal_data.required' => 'Необходимо согласие на обработку персональных данных.',
+            'agree_personal_data.accepted' => 'Необходимо согласие на обработку персональных данных.',
         ];
     }
 }

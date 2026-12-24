@@ -5,6 +5,7 @@ namespace App\Providers;
 use App\Models\Category;
 use App\Models\Option;
 use App\Models\Shop;
+use App\Models\SitePage;
 use Illuminate\Support\ServiceProvider;
 use View;
 
@@ -32,6 +33,7 @@ class OptionsProvider extends ServiceProvider
             $categoryes = Category::all();
 
             $shops = Shop::all();
+            $policy_pages = SitePage::published()->orderBy('sort')->get(['slug', 'title', 'anchor']);
 
             $opt = [];
 
@@ -57,6 +59,7 @@ class OptionsProvider extends ServiceProvider
             View::share('options', $opt);
             View::share('all_cat', $struct_cat);
             View::share('shops', $shops);
+            View::share('policy_pages', $policy_pages);
         });
     }
 }

@@ -69,8 +69,7 @@
                     После оформления вы автоматически перейдете на страницу
                     оплаты сервиса ЮKassa, где сможете выбрать удобный способ
                     оплаты.
-                </p>
-                <div class="pay_icons">
+                </p>                <div class="pay_icons">
                     <img
                         :src="`${assetUrl}images/icons/pay_system/ykassa.svg`"
                         alt="pay icons"
@@ -93,7 +92,7 @@
                 <li v-for="item in errorList" :key="item">{{ item }}</li>
             </ul>
             <button
-                @click.prevent="$emit('submit-order')"
+                @click.prevent="submitOrder"
                 class="button"
                 type="submit"
             >
@@ -103,16 +102,52 @@
                 :class="{ active: loadet }"
                 class="btnLoaderCart shoved"
             ></span>
-            <p class="policy">
-                Заполняя данную форму и отправляя заказ вы соглашаетесь с
-                <a href="/policy">политикой конфиденциальности</a>
-            </p>
+            <div class="policy_agree">
+                <label class="policy_agree_item">
+                    <input
+                        v-model="agreePersonal"
+                        type="checkbox"
+                        name="agree_personal_data"
+                    />
+                    <span>
+                        Я согласен(на) на
+                        <a
+                            v-if="personalDataPage"
+                            :href="personalDataPage.url"
+                            target="_blank"
+                            >обработку персональных данных</a
+                        >
+                        <template v-else>обработку персональных данных</template>
+                        <b>*</b>
+                    </span>
+                </label>
+                <label class="policy_agree_item">
+                    <input
+                        v-model="agreeMailing"
+                        type="checkbox"
+                        name="agree_mailing"
+                    />
+                    <span>
+                        Я согласен(на) получать
+                        <a
+                            v-if="mailingPage"
+                            :href="mailingPage.url"
+                            target="_blank"
+                            >информационные и рекламные сообщения</a
+                        >
+                        <template v-else
+                            >информационные и рекламные сообщения</template
+                        >
+                    </span>
+                </label>
+                <p class="policy">* — обязательное для оформления заказа</p>
+            </div>
         </form>
     </div>
 </template>
 
 <script setup>
-import { ref } from "vue";
+import { computed, ref } from "vue";
 import DeliverySelector from "../delivery/DeliverySelector.vue";
 
 defineProps({
@@ -156,6 +191,32 @@ defineProps({
 const assetUrl = window.Laravel?.assetUrl || "/";
 const storageUrl = window.Laravel?.storageUrl || "/storage/";
 
+const policyPages = window.policyPages || [];
+const personalDataPage =
+    policyPages.find((p) =>
+        (p.slug || p.url || "").includes("obrabotku-personalnyh"),
+    ) ||
+    policyPages.find((p) =>
+        (p.anchor + " " + p.title).toLowerCase().includes("персональных"),
+    );
+const mailingPage =
+    policyPages.find((p) =>
+        (p.slug || p.url || "").includes("reklamnye"),
+    ) ||
+    policyPages.find((p) =>
+        (p.anchor + " " + p.title).toLowerCase().includes("реклам"),
+    );
+
+const agreePersonal = ref(false);
+const agreeMailing = ref(false);
+
+const submitOrder = () => {
+    emit("submit-order", {
+        agree_personal_data: agreePersonal.value,
+        agree_mailing: agreeMailing.value,
+    });
+};
+
 const deliveryType = ref("pickup");
 
 const onDeliveryChange = (payload) => {
@@ -169,4 +230,26 @@ const emit = defineEmits([
 ]);
 </script>
 
-<style></style>
+<style>
+.policy_agree {
+    margin-top: 15px;
+}
+
+.policy_agree_item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-size: 14px;
+    line-height: 1.4;
+    cursor: pointer;
+}
+
+.policy_agree_item input {
+    margin-top: 3px;
+}
+
+.policy_agree_item a {
+    text-decoration: underline;
+}
+</style>

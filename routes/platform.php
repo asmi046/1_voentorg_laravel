@@ -37,6 +37,9 @@ use App\Orchid\Screens\Role\RoleListScreen;
 use App\Orchid\Screens\Shop\ShopCreateScreen;
 use App\Orchid\Screens\Shop\ShopEditScreen;
 use App\Orchid\Screens\Shop\ShopListScreen;
+use App\Orchid\Screens\SitePage\SitePageCreateScreen;
+use App\Orchid\Screens\SitePage\SitePageEditScreen;
+use App\Orchid\Screens\SitePage\SitePageListScreen;
 use App\Orchid\Screens\User\UserEditScreen;
 use App\Orchid\Screens\User\UserListScreen;
 use App\Orchid\Screens\User\UserProfileScreen;
@@ -136,6 +139,22 @@ Route::screen('/news/create', NewsCreateScreen::class)
     ->name('platform.news_create')->breadcrumbs(fn (Trail $trail) => $trail
     ->parent('platform.news')
     ->push(__('Добавление Новости'), route('platform.news_create')));
+
+// Документы сайта (политики, согласия)
+Route::screen('/site_pages', SitePageListScreen::class)
+    ->name('platform.site_pages')->breadcrumbs(fn (Trail $trail) => $trail
+    ->parent('platform.index')
+    ->push(__('Документы сайта'), route('platform.site_pages')));
+
+Route::screen('/site_pages/{id}/edit', SitePageEditScreen::class)
+    ->name('platform.site_pages_edit')->breadcrumbs(fn (Trail $trail, $id) => $trail
+    ->parent('platform.site_pages')
+    ->push(__('Редактирование документа'), route('platform.site_pages_edit', $id)));
+
+Route::screen('/site_pages/create', SitePageCreateScreen::class)
+    ->name('platform.site_pages_create')->breadcrumbs(fn (Trail $trail) => $trail
+    ->parent('platform.site_pages')
+    ->push(__('Добавление документа'), route('platform.site_pages_create')));
 
 // Товары
 Route::screen('/products', ProductListScreen::class)

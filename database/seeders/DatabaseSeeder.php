@@ -24,6 +24,7 @@ class DatabaseSeeder extends Seeder
             VedomstvoSeeder::class,
             ProductSqlSeeder::class,
             ProductDimensionsSeeder::class,
+            SitePagesSeeder::class,
 
             // ProductSeeder::class,
 

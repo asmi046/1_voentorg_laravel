@@ -282,7 +282,7 @@ const onDeliveryChange = (payload) => {
         : 0;
 };
 
-const sendBascet = async () => {
+const sendBascet = async (agreement = {}) => {
     errorList.value = [];
 
     if (promoApplied.value && promoDirty.value && appliedPromoCode.value) {
@@ -301,6 +301,11 @@ const sendBascet = async () => {
     if (bascetInfo.phone == "")
         errorList.value.push("Поле 'Телефон' не заполнено");
 
+    if (!agreement.agree_personal_data)
+        errorList.value.push(
+            "Необходимо согласие на обработку персональных данных",
+        );
+
     if (errorList.value.length != 0) return;
 
     loadet.value = true;
@@ -315,6 +320,8 @@ const sendBascet = async () => {
             email: bascetInfo.email,
             phone: bascetInfo.phone,
             comment: bascetInfo.comment,
+            agree_personal_data: agreement.agree_personal_data ? 1 : 0,
+            agree_mailing: agreement.agree_mailing ? 1 : 0,
             promo_code: appliedPromoCode.value || undefined,
             discount: promoApplied.value
                 ? promoDiscount.value || undefined

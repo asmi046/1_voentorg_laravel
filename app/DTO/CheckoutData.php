@@ -20,6 +20,8 @@ final readonly class CheckoutData
         public array $items,
         public string $session_id,
         public ?int $user_id,
+        public bool $agree_personal_data,
+        public bool $agree_mailing,
     ) {}
 
     public static function fromRequest(Request $request): self
@@ -42,6 +44,8 @@ final readonly class CheckoutData
             items: $items,
             session_id: $request->session()->getId(),
             user_id: $request->user()?->id,
+            agree_personal_data: (bool) ($validated['agree_personal_data'] ?? false),
+            agree_mailing: (bool) ($validated['agree_mailing'] ?? false),
         );
     }
 }

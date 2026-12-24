@@ -9,6 +9,7 @@ use App\Http\Controllers\PayController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\SearchController;
 use App\Http\Controllers\SiteMapController;
+use App\Http\Controllers\SitePageController;
 use App\Http\Controllers\TestController;
 use App\Http\Controllers\VedomstvoController;
 use Illuminate\Support\Facades\Route;
@@ -46,6 +47,7 @@ Route::get('/search', [SearchController::class, 'show_search_page'])->name('show
 
 Route::get('/news', [NewsController::class, 'index'])->name('news');
 Route::get('/news/{slug}', [NewsController::class, 'news_page'])->name('news_page');
+Route::get('/policy/{slug}', [SitePageController::class, 'show'])->name('site_page');
 
 Route::get('/yml-feed/{slug}', [FeedController::class, 'yml_actegory'])->name('yml_actegory');
 

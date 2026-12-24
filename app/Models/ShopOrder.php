@@ -31,12 +31,16 @@ class ShopOrder extends Model
         'payment_status_text',
         'session_id',
         'user_id',
+        'agree_personal_data',
+        'agree_mailing',
     ];
 
     protected $casts = [
         'cart_summ' => 'decimal:2',
         'discount_summ' => 'decimal:2',
         'total_summ' => 'decimal:2',
+        'agree_personal_data' => 'boolean',
+        'agree_mailing' => 'boolean',
     ];
 
     protected $allowedSorts = [

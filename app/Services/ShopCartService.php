@@ -160,6 +160,8 @@ class ShopCartService
                 'total_summ' => max($cartSumm - $discountSumm + $deliveryPrice, 0),
                 'session_id' => $data->session_id,
                 'user_id' => $data->user_id,
+                'agree_personal_data' => $data->agree_personal_data,
+                'agree_mailing' => $data->agree_mailing,
             ]);
 
             $order->delivery()->create($data->delivery->toAttributes());
